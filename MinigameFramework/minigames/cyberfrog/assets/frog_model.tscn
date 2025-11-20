@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgw7v67lbwdcj"]
+
+[ext_resource type="PackedScene" uid="uid://ckitxwawe34rp" path="res://minigames/cyberfrog/assets/frog.gltf" id="1_67qdt"]
+[ext_resource type="Texture2D" uid="uid://c7862inrcnydb" path="res://minigames/cyberfrog/assets/frog.png" id="2_fpj0u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlfbf"]
+albedo_texture = ExtResource("2_fpj0u")
+
+[node name="FrogModel" instance=ExtResource("1_67qdt")]
+
+[node name="Body" parent="Armature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_nlfbf")
+
+[node name="Shades" parent="." index="1"]
+visible = false
