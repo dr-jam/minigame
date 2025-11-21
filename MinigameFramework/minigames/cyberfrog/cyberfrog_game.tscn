@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://b37w731xso06i"]
+[gd_scene load_steps=6 format=3 uid="uid://b37w731xso06i"]
 
 [ext_resource type="Script" uid="uid://cckwwftv8mfjy" path="res://minigames/cyberfrog/cyberfrog_game.gd" id="1_w5q4l"]
 [ext_resource type="PackedScene" uid="uid://bht81wrakvor7" path="res://minigames/cyberfrog/frogs/cyberfrog.tscn" id="2_j04ys"]
 [ext_resource type="PackedScene" uid="uid://4tokpwkh6nol" path="res://minigames/cyberfrog/island/island.tscn" id="3_bwxyv"]
 [ext_resource type="PackedScene" uid="uid://dw4jxurh68pg1" path="res://minigames/cyberfrog/frogs/frog.tscn" id="3_lw048"]
+[ext_resource type="PackedScene" uid="uid://bh42nri2rm6iv" path="res://minigames/cyberfrog/scope/scope.tscn" id="5_j04ys"]
 
 [node name="CyberfrogGame" type="Node"]
 script = ExtResource("1_w5q4l")
@@ -23,3 +24,7 @@ transform = Transform3D(-0.560639, -0.264117, -0.784809, 0, -0.947768, 0.318959,
 
 [node name="Island" parent="." instance=ExtResource("3_bwxyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15317857, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Scope" parent="CanvasLayer" instance=ExtResource("5_j04ys")]

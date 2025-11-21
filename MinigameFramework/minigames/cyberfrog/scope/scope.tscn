@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bh42nri2rm6iv"]
+
+[ext_resource type="Script" uid="uid://ormv531xclg3" path="res://minigames/cyberfrog/scope/scope.gd" id="1_2v3m8"]
+
+[node name="Scope" type="SubViewportContainer" node_paths=PackedStringArray("_scope_cam")]
+script = ExtResource("1_2v3m8")
+_scope_cam = NodePath("ScopeCamera")
+
+[node name="ScopeViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+size = Vector2i(128, 128)
+render_target_update_mode = 4
+
+[node name="ScopeCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6804495, 1.0014238, 8.174767)
+fov = 10.0
