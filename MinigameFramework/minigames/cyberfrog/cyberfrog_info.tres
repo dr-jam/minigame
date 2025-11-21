@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameInfo" load_steps=4 format=3 uid="uid://c3g7p4iaqldov"]
+
+[ext_resource type="Texture2D" uid="uid://k8y4jy231t0d" path="res://minigames/cyberfrog/assets/cyberfrog_icon.png" id="1_rcnrb"]
+[ext_resource type="PackedScene" uid="uid://b37w731xso06i" path="res://minigames/cyberfrog/cyberfrog_game.tscn" id="2_rcnrb"]
+[ext_resource type="Script" uid="uid://vk7irpeekqp4" path="res://scripts/minigame_info.gd" id="3_dj72q"]
+
+[resource]
+script = ExtResource("3_dj72q")
+name = "Cyberfrog"
+icon = ExtResource("1_rcnrb")
+scene = ExtResource("2_rcnrb")
+metadata/_custom_type_script = "uid://vk7irpeekqp4"

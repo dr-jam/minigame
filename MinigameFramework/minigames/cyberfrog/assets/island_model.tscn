@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://deul4ox5y3ues"]
+
+[ext_resource type="PackedScene" uid="uid://ckr0fmopv1klx" path="res://minigames/cyberfrog/assets/island.gltf" id="1_th8w1"]
+
+[node name="IslandModel" instance=ExtResource("1_th8w1")]
