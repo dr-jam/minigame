@@ -8,6 +8,7 @@ extends SubViewportContainer
 
 func _ready():
 	_scope_viewport.world_3d = get_viewport().world_3d
+	_scope_viewport.physics_object_picking = true
 	_scope_cam.reparent(_scope_viewport)
 	_scope_cam.current = true
 

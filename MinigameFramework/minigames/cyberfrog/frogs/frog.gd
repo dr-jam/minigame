@@ -27,9 +27,9 @@ func _physics_process(_delta: float) -> void:
 
 
 
-func _input_event(_camera, event, _position, _normal, _shape_idx):
-	if event is InputEventMouseButton and event.pressed:
-		if event.is_action_pressed("primary"):
+func _input_event(camera, event, _position, _normal, _shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.is_action_pressed("primary"):
+		if camera.name == "ScopeCamera":
 			emit_signal("clicked")
 
 
