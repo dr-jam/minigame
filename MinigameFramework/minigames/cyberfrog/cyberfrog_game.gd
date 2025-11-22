@@ -24,6 +24,14 @@ func start():
 		cyberfrog.explode()
 	)
 
+	# hide mouse
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+
+func complete():
+	# unhide mouse
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 
 func _spawn_frog(frog_scene_to_spawn:PackedScene, radius:float) -> Frog:
 	# pick a random location to spawn
