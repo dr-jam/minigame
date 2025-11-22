@@ -3,6 +3,8 @@ extends Minigame
 @export var cyberfrog_scene:PackedScene
 @export var frog_scene:PackedScene
 @export var island_radius:float
+@export var scope:Scope
+
 
 func start():
 	# spawn regular frogs and cyberfrog
@@ -32,6 +34,10 @@ func complete():
 	# unhide mouse
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_action_pressed("primary") and event.pressed and not has_ended:
+		scope.shoot()
 
 func _spawn_frog(frog_scene_to_spawn:PackedScene, radius:float) -> Frog:
 	# pick a random location to spawn

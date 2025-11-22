@@ -26,11 +26,12 @@ size = Vector2(1500, 1500)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edqjt"]
 albedo_color = Color(0.10810001, 0.47, 0.47, 1)
 
-[node name="CyberfrogGame" type="Node"]
+[node name="CyberfrogGame" type="Node" node_paths=PackedStringArray("scope")]
 script = ExtResource("1_w5q4l")
 cyberfrog_scene = ExtResource("2_j04ys")
 frog_scene = ExtResource("3_lw048")
 island_radius = 5.0
+scope = NodePath("CanvasLayer/Scope")
 instruction = "Eliminate Cyberfrog!"
 countdown_time = 6.0
 metadata/_custom_type_script = "uid://yiv2g3c50yqb"

@@ -1,3 +1,4 @@
+class_name Scope
 extends TextureRect
 
 
@@ -39,17 +40,16 @@ func _process(_delta: float) -> void:
 	_scope_cam.global_position = hit_pos + main_cam.basis.z * dist_hit_to_plane
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_action_pressed("primary") and event.pressed:
-		# raycast out of scope camera and detect frogs
-		var origin: Vector3 = _scope_cam.global_position
-		var dir: Vector3 = -_scope_cam.global_transform.basis.z
-		var max_dist: float = 10000.0
+func shoot():
+	# raycast out of scope camera and detect frogs
+	var origin: Vector3 = _scope_cam.global_position
+	var dir: Vector3 = -_scope_cam.global_transform.basis.z
+	var max_dist: float = 10000.0
 
-		var space_state := _scope_cam.get_world_3d().direct_space_state
-		var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * max_dist)
-		var result := space_state.intersect_ray(query)
-		if result:
-			var collider:CollisionObject3D = result.get("collider")
-			if collider and collider.has_signal("clicked"):
-				collider.emit_signal("clicked")
+	var space_state := _scope_cam.get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + dir * max_dist)
+	var result := space_state.intersect_ray(query)
+	if result:
+		var collider:CollisionObject3D = result.get("collider")
+		if collider and collider.has_signal("clicked"):
+			collider.emit_signal("clicked")
