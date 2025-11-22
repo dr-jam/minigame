@@ -1,10 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://b37w731xso06i"]
+[gd_scene load_steps=13 format=3 uid="uid://b37w731xso06i"]
 
 [ext_resource type="Script" uid="uid://cckwwftv8mfjy" path="res://minigames/cyberfrog/cyberfrog_game.gd" id="1_w5q4l"]
 [ext_resource type="PackedScene" uid="uid://bht81wrakvor7" path="res://minigames/cyberfrog/frogs/cyberfrog.tscn" id="2_j04ys"]
 [ext_resource type="PackedScene" uid="uid://4tokpwkh6nol" path="res://minigames/cyberfrog/island/island.tscn" id="3_bwxyv"]
 [ext_resource type="PackedScene" uid="uid://dw4jxurh68pg1" path="res://minigames/cyberfrog/frogs/frog.tscn" id="3_lw048"]
 [ext_resource type="PackedScene" uid="uid://bh42nri2rm6iv" path="res://minigames/cyberfrog/scope/scope.tscn" id="5_j04ys"]
+[ext_resource type="Shader" uid="uid://djq06u77k4hh7" path="res://minigames/cyberfrog/scope/scope.gdshader" id="6_lw048"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_lw048"]
+viewport_path = NodePath("ScopeViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7fts1"]
+resource_local_to_scene = true
+shader = ExtResource("6_lw048")
+shader_parameter/viewport_tex = SubResource("ViewportTexture_lw048")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d6bfp"]
+viewport_path = NodePath("ScopeViewport")
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_xnwmq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lvaud"]
+size = Vector2(1500, 1500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edqjt"]
+albedo_color = Color(0.10810001, 0.47, 0.47, 1)
 
 [node name="CyberfrogGame" type="Node"]
 script = ExtResource("1_w5q4l")
@@ -28,3 +48,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15317857, 0)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Scope" parent="CanvasLayer" instance=ExtResource("5_j04ys")]
+material = SubResource("ShaderMaterial_7fts1")
+texture = SubResource("ViewportTexture_d6bfp")
+
+[node name="Ocean" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45334804, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ocean"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3167141, 0)
+shape = SubResource("WorldBoundaryShape3D_xnwmq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ocean"]
+mesh = SubResource("PlaneMesh_lvaud")
+surface_material_override/0 = SubResource("StandardMaterial3D_edqjt")
