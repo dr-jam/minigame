@@ -1,17 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://d30aptouj3p7m"]
+[gd_scene load_steps=5 format=3 uid="uid://d30aptouj3p7m"]
 
 [ext_resource type="PackedScene" uid="uid://ckitxwawe34rp" path="res://minigames/cyberfrog/assets/frog.gltf" id="1_edng3"]
 [ext_resource type="Texture2D" uid="uid://cxrnh5b7as616" path="res://minigames/cyberfrog/assets/cyberfrog.png" id="2_k6vn8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edng3"]
+albedo_color = Color(0.45, 0.19844998, 0.06299999, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlfbf"]
 albedo_texture = ExtResource("2_k6vn8")
 
 [node name="CyberfrogModel" instance=ExtResource("1_edng3")]
 
+[node name="Hair" parent="Armature/Body" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_edng3")
+
 [node name="Body" parent="Armature/Skeleton3D" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_nlfbf")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." index="4"]
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112953655, 0.09456362, 0.08265538)
 light_color = Color(1, 0, 0, 1)
 omni_range = 0.2

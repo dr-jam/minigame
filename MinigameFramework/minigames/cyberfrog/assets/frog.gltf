@@ -8,14 +8,31 @@
 		{
 			"name":"Scene",
 			"nodes":[
-				6,
-				7,
 				8,
-				9
+				9,
+				10
 			]
 		}
 	],
 	"nodes":[
+		{
+			"mesh":0,
+			"name":"Hair",
+			"translation":[
+				0,
+				0.22566436231136322,
+				0
+			]
+		},
+		{
+			"mesh":1,
+			"name":"Shades",
+			"translation":[
+				-0.0018531391397118568,
+				0.2552030682563782,
+				0.17306484282016754
+			]
+		},
 		{
 			"name":"Leg.Front.R",
 			"rotation":[
@@ -94,10 +111,10 @@
 		},
 		{
 			"children":[
-				0,
-				1,
 				2,
-				3
+				3,
+				4,
+				5
 			],
 			"name":"Root",
 			"rotation":[
@@ -113,29 +130,24 @@
 			]
 		},
 		{
-			"mesh":0,
+			"children":[
+				0,
+				1
+			],
+			"mesh":2,
 			"name":"Body",
 			"skin":0
 		},
 		{
 			"children":[
-				5,
-				4
+				7,
+				6
 			],
 			"name":"Armature",
 			"translation":[
 				0,
 				-0.14422328770160675,
 				0
-			]
-		},
-		{
-			"mesh":1,
-			"name":"Shades",
-			"translation":[
-				-0.0018531391397118568,
-				0.11097977310419083,
-				0.17306484282016754
 			]
 		},
 		{
@@ -180,11 +192,14 @@
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Cyberfrog",
+			"name":"Brown",
 			"pbrMetallicRoughness":{
-				"baseColorTexture":{
-					"index":0
-				},
+				"baseColorFactor":[
+					0.19437050819396973,
+					0.0695713460445404,
+					0.030622003600001335,
+					1
+				],
 				"metallicFactor":0,
 				"roughnessFactor":0.5
 			}
@@ -202,21 +217,30 @@
 				"metallicFactor":0,
 				"roughnessFactor":0.5
 			}
+		},
+		{
+			"doubleSided":true,
+			"name":"Cyberfrog",
+			"pbrMetallicRoughness":{
+				"baseColorTexture":{
+					"index":0
+				},
+				"metallicFactor":0,
+				"roughnessFactor":0.5
+			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"Sphere.001",
+			"name":"Sphere.002",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":0,
 						"NORMAL":1,
-						"TEXCOORD_0":2,
-						"JOINTS_0":3,
-						"WEIGHTS_0":4
+						"TEXCOORD_0":2
 					},
-					"indices":5,
+					"indices":3,
 					"material":0
 				}
 			]
@@ -226,12 +250,28 @@
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":7,
-						"NORMAL":8,
-						"TEXCOORD_0":9
+						"POSITION":4,
+						"NORMAL":5,
+						"TEXCOORD_0":6
 					},
-					"indices":10,
+					"indices":7,
 					"material":1
+				}
+			]
+		},
+		{
+			"name":"Sphere.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":8,
+						"NORMAL":9,
+						"TEXCOORD_0":10,
+						"JOINTS_0":11,
+						"WEIGHTS_0":12
+					},
+					"indices":13,
+					"material":2
 				}
 			]
 		}
@@ -251,13 +291,13 @@
 	],
 	"skins":[
 		{
-			"inverseBindMatrices":6,
+			"inverseBindMatrices":14,
 			"joints":[
-				4,
-				0,
-				1,
+				6,
 				2,
-				3
+				3,
+				4,
+				5
 			],
 			"name":"Armature"
 		}
@@ -265,6 +305,74 @@
 	"accessors":[
 		{
 			"bufferView":0,
+			"componentType":5126,
+			"count":63,
+			"max":[
+				0.1428266167640686,
+				0.1063232272863388,
+				0.14475327730178833
+			],
+			"min":[
+				-0.1428266167640686,
+				-0.07030916959047318,
+				-0.15680885314941406
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":1,
+			"componentType":5126,
+			"count":63,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":2,
+			"componentType":5126,
+			"count":63,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":3,
+			"componentType":5123,
+			"count":306,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":4,
+			"componentType":5126,
+			"count":60,
+			"max":[
+				0.15023232996463776,
+				0.013650747016072273,
+				-0.04499201476573944
+			],
+			"min":[
+				-0.1465260535478592,
+				-0.05684709921479225,
+				-0.20152556896209717
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":5,
+			"componentType":5126,
+			"count":60,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":6,
+			"componentType":5126,
+			"count":60,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":7,
+			"componentType":5123,
+			"count":348,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":8,
 			"componentType":5126,
 			"count":227,
 			"max":[
@@ -280,141 +388,131 @@
 			"type":"VEC3"
 		},
 		{
-			"bufferView":1,
+			"bufferView":9,
 			"componentType":5126,
 			"count":227,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":2,
+			"bufferView":10,
 			"componentType":5126,
 			"count":227,
 			"type":"VEC2"
 		},
 		{
-			"bufferView":3,
+			"bufferView":11,
 			"componentType":5121,
 			"count":227,
 			"type":"VEC4"
 		},
 		{
-			"bufferView":4,
+			"bufferView":12,
 			"componentType":5126,
 			"count":227,
 			"type":"VEC4"
 		},
 		{
-			"bufferView":5,
+			"bufferView":13,
 			"componentType":5123,
 			"count":600,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":6,
+			"bufferView":14,
 			"componentType":5126,
 			"count":5,
 			"type":"MAT4"
-		},
-		{
-			"bufferView":7,
-			"componentType":5126,
-			"count":60,
-			"max":[
-				0.1379246860742569,
-				0.013650747016072273,
-				-0.04499201476573944
-			],
-			"min":[
-				-0.13421840965747833,
-				-0.05683649703860283,
-				-0.22735247015953064
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":8,
-			"componentType":5126,
-			"count":60,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":9,
-			"componentType":5126,
-			"count":60,
-			"type":"VEC2"
-		},
-		{
-			"bufferView":10,
-			"componentType":5123,
-			"count":348,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":2724,
+			"byteLength":756,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2724,
-			"byteOffset":2724,
+			"byteLength":756,
+			"byteOffset":756,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1816,
-			"byteOffset":5448,
+			"byteLength":504,
+			"byteOffset":1512,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":908,
-			"byteOffset":7264,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":3632,
-			"byteOffset":8172,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":1200,
-			"byteOffset":11804,
+			"byteLength":612,
+			"byteOffset":2016,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":320,
-			"byteOffset":13004
-		},
-		{
-			"buffer":0,
 			"byteLength":720,
-			"byteOffset":13324,
+			"byteOffset":2628,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":720,
-			"byteOffset":14044,
+			"byteOffset":3348,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":480,
-			"byteOffset":14764,
+			"byteOffset":4068,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":696,
-			"byteOffset":15244,
+			"byteOffset":4548,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":2724,
+			"byteOffset":5244,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2724,
+			"byteOffset":7968,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1816,
+			"byteOffset":10692,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":908,
+			"byteOffset":12508,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3632,
+			"byteOffset":13416,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1200,
+			"byteOffset":17048,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":320,
+			"byteOffset":18248
 		}
 	],
 	"samplers":[
@@ -425,7 +523,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":15940,
+			"byteLength":18568,
 			"uri":"frog.bin"
 		}
 	]

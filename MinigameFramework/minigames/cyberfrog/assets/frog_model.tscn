@@ -8,8 +8,11 @@ albedo_texture = ExtResource("2_fpj0u")
 
 [node name="FrogModel" instance=ExtResource("1_67qdt")]
 
+[node name="Hair" parent="Armature/Body" index="0"]
+visible = false
+
+[node name="Shades" parent="Armature/Body" index="1"]
+visible = false
+
 [node name="Body" parent="Armature/Skeleton3D" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_nlfbf")
-
-[node name="Shades" parent="." index="1"]
-visible = false
