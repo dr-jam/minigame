@@ -1,4 +1,4 @@
-extends SubViewportContainer
+extends TextureRect
 
 
 @export var _scope_cam:Camera3D
@@ -11,6 +11,7 @@ func _ready():
 	_scope_viewport.physics_object_picking = true
 	_scope_cam.reparent(_scope_viewport)
 	_scope_cam.current = true
+	texture = _scope_viewport.get_texture()
 
 
 func _process(_delta: float) -> void:

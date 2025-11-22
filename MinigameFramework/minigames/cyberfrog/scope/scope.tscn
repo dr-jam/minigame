@@ -1,10 +1,42 @@
-[gd_scene load_steps=2 format=3 uid="uid://bh42nri2rm6iv"]
+[gd_scene load_steps=7 format=3 uid="uid://bh42nri2rm6iv"]
 
 [ext_resource type="Script" uid="uid://ormv531xclg3" path="res://minigames/cyberfrog/scope/scope.gd" id="1_2v3m8"]
+[ext_resource type="Shader" uid="uid://djq06u77k4hh7" path="res://minigames/cyberfrog/scope/scope.gdshader" id="2_rpxcs"]
+[ext_resource type="Texture2D" uid="uid://dkbfco6vgwrg2" path="res://minigames/cyberfrog/assets/reticle.png" id="3_6kcx3"]
 
-[node name="Scope" type="SubViewportContainer" node_paths=PackedStringArray("_scope_cam")]
+[sub_resource type="ViewportTexture" id="ViewportTexture_6kcx3"]
+viewport_path = NodePath("ScopeViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wuphm"]
+resource_local_to_scene = true
+shader = ExtResource("2_rpxcs")
+shader_parameter/viewport_tex = SubResource("ViewportTexture_6kcx3")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rpxcs"]
+viewport_path = NodePath("ScopeViewport")
+
+[node name="ScopeTexture" type="TextureRect" node_paths=PackedStringArray("_scope_cam")]
+material = SubResource("ShaderMaterial_wuphm")
+offset_right = 128.0
+offset_bottom = 128.0
+texture = SubResource("ViewportTexture_rpxcs")
+stretch_mode = 5
 script = ExtResource("1_2v3m8")
 _scope_cam = NodePath("ScopeCamera")
+
+[node name="ReticleTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_6kcx3")
+expand_mode = 2
 
 [node name="ScopeViewport" type="SubViewport" parent="."]
 handle_input_locally = false
