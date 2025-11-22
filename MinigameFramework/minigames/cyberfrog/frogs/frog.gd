@@ -14,7 +14,6 @@ signal clicked()
 
 
 func _ready():
-	input_ray_pickable = true
 	hop_timer.connect("timeout", hop)
 
 
@@ -24,13 +23,6 @@ func _physics_process(_delta: float) -> void:
 	if dist.length() > max_radius:
 		dist = dist.normalized() * max_radius
 		position = Vector3(dist.x, position.y, dist.y)
-
-
-
-func _input_event(camera, event, _position, _normal, _shape_idx):
-	if event is InputEventMouseButton and event.pressed and event.is_action_pressed("primary"):
-		if camera.name == "ScopeCamera":
-			emit_signal("clicked")
 
 
 func hop():
