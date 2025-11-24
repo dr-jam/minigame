@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://b37w731xso06i"]
+[gd_scene load_steps=21 format=3 uid="uid://b37w731xso06i"]
 
 [ext_resource type="Script" uid="uid://cckwwftv8mfjy" path="res://minigames/cyberfrog/cyberfrog_game.gd" id="1_w5q4l"]
 [ext_resource type="PackedScene" uid="uid://bht81wrakvor7" path="res://minigames/cyberfrog/frogs/cyberfrog.tscn" id="2_j04ys"]
@@ -9,7 +9,6 @@
 [ext_resource type="Shader" uid="uid://djq06u77k4hh7" path="res://minigames/cyberfrog/scope/scope.gdshader" id="6_lw048"]
 [ext_resource type="PackedScene" uid="uid://c0iysnbine7ap" path="res://minigames/cyberfrog/assets/cliff_model.tscn" id="7_7fts1"]
 [ext_resource type="PackedScene" uid="uid://dfny5wn5nrbv2" path="res://minigames/cyberfrog/assets/gun_model.tscn" id="9_lvaud"]
-[ext_resource type="Script" uid="uid://byc44yxxwrr43" path="res://minigames/cyberfrog/frogs/player.gd" id="9_xnwmq"]
 [ext_resource type="AudioStream" uid="uid://tp0eqy48um5n" path="res://minigames/cyberfrog/assets/gun.wav" id="11_edqjt"]
 [ext_resource type="AudioStream" uid="uid://cvylgglpgryvm" path="res://minigames/cyberfrog/assets/explosion.wav" id="12_3m2rk"]
 
@@ -48,6 +47,7 @@ frog_scene = ExtResource("3_lw048")
 island_radius = 5.0
 scope = NodePath("CanvasLayer/Scope")
 gun_audio = NodePath("GunAudio")
+player_max_angle = 40.0
 explosion_scene = ExtResource("4_lvaud")
 explosion_audio = NodePath("ExplosionAudio")
 player_frog = NodePath("Player")
@@ -91,9 +91,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.725, 0.83, 11.949)
 
 [node name="Player" parent="." instance=ExtResource("3_lw048")]
 transform = Transform3D(0.9848077, -0.025666833, 0.1717408, 0, 0.9890159, 0.1478094, -0.17364818, -0.14556384, 0.9739905, 1.478, 0.30645984, 8.405239)
-script = ExtResource("9_xnwmq")
-rotate_speed = 10.0
-max_angle = 50.0
+axis_lock_linear_x = true
+axis_lock_linear_y = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+hop_horizontal_impulse = 0.0
+hop_vertical_impulse = 0.0
 clamp_pos = false
 
 [node name="GunModel" parent="Player" instance=ExtResource("9_lvaud")]
