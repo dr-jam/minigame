@@ -27,28 +27,25 @@
 				0.7071068286895752
 			],
 			"scale":[
-				7.9095587730407715,
-				7.9095587730407715,
-				7.9095587730407715
+				2.5865540504455566,
+				2.5865540504455566,
+				2.5865540504455566
 			],
 			"translation":[
-				-6.311578273773193,
+				5.490277290344238,
 				0,
-				64.25492858886719
+				-17.716846466064453
 			]
 		}
 	],
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Green",
+			"name":"Material",
 			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.7295202612876892,
-					0.5899274349212646,
-					0.2868157923221588,
-					1
-				],
+				"baseColorTexture":{
+					"index":0
+				},
 				"metallicFactor":0,
 				"roughnessFactor":0.5
 			}
@@ -56,7 +53,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Cylinder",
+			"name":"Cylinder.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -68,6 +65,19 @@
 					"material":0
 				}
 			]
+		}
+	],
+	"textures":[
+		{
+			"sampler":0,
+			"source":0
+		}
+	],
+	"images":[
+		{
+			"mimeType":"image/png",
+			"name":"island",
+			"uri":"island.png"
 		}
 	],
 	"accessors":[
@@ -130,6 +140,12 @@
 			"byteLength":744,
 			"byteOffset":4160,
 			"target":34963
+		}
+	],
+	"samplers":[
+		{
+			"magFilter":9729,
+			"minFilter":9987
 		}
 	],
 	"buffers":[

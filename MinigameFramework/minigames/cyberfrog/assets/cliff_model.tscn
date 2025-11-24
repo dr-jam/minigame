@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0iysnbine7ap"]
+
+[ext_resource type="PackedScene" uid="uid://cf8xf7kcoh2j0" path="res://minigames/cyberfrog/assets/cliff.gltf" id="1_tw50f"]
+
+[node name="CliffModel" instance=ExtResource("1_tw50f")]
+
+[node name="Cube" parent="." index="0"]
+layers = 2

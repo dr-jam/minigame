@@ -29,8 +29,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
+offset_left = -6.0
+offset_top = -6.0
 offset_right = 6.0
 offset_bottom = 6.0
 grow_horizontal = 2
@@ -45,4 +45,5 @@ render_target_update_mode = 4
 
 [node name="ScopeCamera" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6804495, 1.0014238, 8.174767)
+cull_mask = 1048573
 fov = 10.0

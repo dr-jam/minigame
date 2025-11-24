@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b37w731xso06i"]
+[gd_scene load_steps=18 format=3 uid="uid://b37w731xso06i"]
 
 [ext_resource type="Script" uid="uid://cckwwftv8mfjy" path="res://minigames/cyberfrog/cyberfrog_game.gd" id="1_w5q4l"]
 [ext_resource type="PackedScene" uid="uid://bht81wrakvor7" path="res://minigames/cyberfrog/frogs/cyberfrog.tscn" id="2_j04ys"]
@@ -6,6 +6,17 @@
 [ext_resource type="PackedScene" uid="uid://dw4jxurh68pg1" path="res://minigames/cyberfrog/frogs/frog.tscn" id="3_lw048"]
 [ext_resource type="PackedScene" uid="uid://bh42nri2rm6iv" path="res://minigames/cyberfrog/scope/scope.tscn" id="5_j04ys"]
 [ext_resource type="Shader" uid="uid://djq06u77k4hh7" path="res://minigames/cyberfrog/scope/scope.gdshader" id="6_lw048"]
+[ext_resource type="PackedScene" uid="uid://c0iysnbine7ap" path="res://minigames/cyberfrog/assets/cliff_model.tscn" id="7_7fts1"]
+[ext_resource type="PackedScene" uid="uid://bgw7v67lbwdcj" path="res://minigames/cyberfrog/assets/frog_model.tscn" id="8_d6bfp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d6bfp"]
+
+[sub_resource type="Sky" id="Sky_xnwmq"]
+sky_material = SubResource("ProceduralSkyMaterial_d6bfp")
+
+[sub_resource type="Environment" id="Environment_lvaud"]
+background_mode = 2
+sky = SubResource("Sky_xnwmq")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_lw048"]
 viewport_path = NodePath("ScopeViewport")
@@ -37,11 +48,15 @@ countdown_time = 6.0
 metadata/_custom_type_script = "uid://yiv2g3c50yqb"
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 0, 2.243, 8.279)
+transform = Transform3D(1, 0, 0, 0, 0.96592563, 0.25881898, 0, -0.25881898, 0.96592563, 0, 1.735, 9.364)
 current = true
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lvaud")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.560639, -0.264117, -0.784809, 0, -0.947768, 0.318959, -0.82806, 0.178821, 0.531356, 0, 0, 0)
+transform = Transform3D(0.62249124, -0.41389152, -0.6642277, 0.6719182, -0.15253773, 0.7247472, -0.4012869, -0.8974553, 0.18314746, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Island" parent="." instance=ExtResource("3_bwxyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15317857, 0)
@@ -62,3 +77,9 @@ shape = SubResource("WorldBoundaryShape3D_xnwmq")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ocean"]
 mesh = SubResource("PlaneMesh_lvaud")
 surface_material_override/0 = SubResource("StandardMaterial3D_edqjt")
+
+[node name="CliffModel" parent="." instance=ExtResource("7_7fts1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.725, 0.83, 11.949)
+
+[node name="Player" parent="." instance=ExtResource("8_d6bfp")]
+transform = Transform3D(-1, -1.2921908e-08, -8.6462514e-08, 0, 0.9890159, -0.1478094, 8.742278e-08, -0.1478094, -0.9890159, 1.478, 0.245, 8.005)
