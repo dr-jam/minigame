@@ -13,6 +13,9 @@ var max_radius:float
 signal clicked()
 
 
+@export var clamp_pos := true
+
+
 func _ready():
 	hop_timer.connect("timeout", hop)
 
@@ -20,7 +23,7 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	# clamp pos within max_radius
 	var dist = Vector2(position.x, position.z)
-	if dist.length() > max_radius:
+	if clamp_pos and dist.length() > max_radius:
 		dist = dist.normalized() * max_radius
 		position = Vector3(dist.x, position.y, dist.y)
 
@@ -28,7 +31,7 @@ func _physics_process(_delta: float) -> void:
 func hop():
 	if position.y < 0.1: # check on floor
 		var angle = randf() * TAU
-		linear_velocity = Vector3(hop_horizontal_impulse * sin(angle), hop_vertical_impulse, hop_horizontal_impulse * cos(angle))
+		linear_velocity = Vector3(hop_horizontal_impulse * sin(angle), hop_vertical_impulse, -hop_horizontal_impulse * cos(angle))
 		rotation.y = angle
 
 

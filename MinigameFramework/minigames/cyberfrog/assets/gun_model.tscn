@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfny5wn5nrbv2"]
+
+[ext_resource type="PackedScene" uid="uid://cf13urk68n5fk" path="res://minigames/cyberfrog/assets/gun.gltf" id="1_6n7fy"]
+
+[node name="GunModel" instance=ExtResource("1_6n7fy")]
