@@ -3,3 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cf13urk68n5fk" path="res://minigames/cyberfrog/assets/gun.gltf" id="1_6n7fy"]
 
 [node name="GunModel" instance=ExtResource("1_6n7fy")]
+
+[node name="Muzzle" type="Node3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.86881834)

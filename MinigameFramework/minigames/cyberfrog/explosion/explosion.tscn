@@ -1,0 +1,129 @@
+[gd_scene load_steps=19 format=3 uid="uid://c0qs5xgvg67n2"]
+
+[ext_resource type="Texture2D" uid="uid://clxxm5gsbkcpd" path="res://minigames/cyberfrog/assets/explosion.png" id="1_0fvxt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic22c"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwbvw"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(128, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg7ya"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8eba"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7o5y"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijlpq"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijy2l"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ien5e"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf4uf"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxlvo"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8ay8"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncqyr"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i70wg"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckl2b"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox62y"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijofm"]
+atlas = ExtResource("1_0fvxt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6le2n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic22c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwbvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg7ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8eba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7o5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijlpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijy2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ien5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yf4uf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxlvo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8ay8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncqyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i70wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckl2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox62y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijofm")
+}],
+"loop": false,
+"name": &"default",
+"speed": 45.0
+}]
+
+[node name="Explosion" type="AnimatedSprite3D"]
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_6le2n")
+frame = 15
+frame_progress = 1.0

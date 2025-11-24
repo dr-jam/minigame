@@ -1,14 +1,17 @@
-[gd_scene load_steps=19 format=3 uid="uid://b37w731xso06i"]
+[gd_scene load_steps=22 format=3 uid="uid://b37w731xso06i"]
 
 [ext_resource type="Script" uid="uid://cckwwftv8mfjy" path="res://minigames/cyberfrog/cyberfrog_game.gd" id="1_w5q4l"]
 [ext_resource type="PackedScene" uid="uid://bht81wrakvor7" path="res://minigames/cyberfrog/frogs/cyberfrog.tscn" id="2_j04ys"]
 [ext_resource type="PackedScene" uid="uid://4tokpwkh6nol" path="res://minigames/cyberfrog/island/island.tscn" id="3_bwxyv"]
 [ext_resource type="PackedScene" uid="uid://dw4jxurh68pg1" path="res://minigames/cyberfrog/frogs/frog.tscn" id="3_lw048"]
+[ext_resource type="PackedScene" uid="uid://c0qs5xgvg67n2" path="res://minigames/cyberfrog/explosion/explosion.tscn" id="4_lvaud"]
 [ext_resource type="PackedScene" uid="uid://bh42nri2rm6iv" path="res://minigames/cyberfrog/scope/scope.tscn" id="5_j04ys"]
 [ext_resource type="Shader" uid="uid://djq06u77k4hh7" path="res://minigames/cyberfrog/scope/scope.gdshader" id="6_lw048"]
 [ext_resource type="PackedScene" uid="uid://c0iysnbine7ap" path="res://minigames/cyberfrog/assets/cliff_model.tscn" id="7_7fts1"]
 [ext_resource type="PackedScene" uid="uid://dfny5wn5nrbv2" path="res://minigames/cyberfrog/assets/gun_model.tscn" id="9_lvaud"]
 [ext_resource type="Script" uid="uid://byc44yxxwrr43" path="res://minigames/cyberfrog/frogs/player.gd" id="9_xnwmq"]
+[ext_resource type="AudioStream" uid="uid://tp0eqy48um5n" path="res://minigames/cyberfrog/assets/gun.wav" id="11_edqjt"]
+[ext_resource type="AudioStream" uid="uid://cvylgglpgryvm" path="res://minigames/cyberfrog/assets/explosion.wav" id="12_3m2rk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d6bfp"]
 
@@ -38,12 +41,16 @@ size = Vector2(1500, 1500)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edqjt"]
 albedo_color = Color(0.10810001, 0.47, 0.47, 1)
 
-[node name="CyberfrogGame" type="Node" node_paths=PackedStringArray("scope")]
+[node name="CyberfrogGame" type="Node" node_paths=PackedStringArray("scope", "gun_audio", "explosion_audio", "player_frog")]
 script = ExtResource("1_w5q4l")
 cyberfrog_scene = ExtResource("2_j04ys")
 frog_scene = ExtResource("3_lw048")
 island_radius = 5.0
 scope = NodePath("CanvasLayer/Scope")
+gun_audio = NodePath("GunAudio")
+explosion_scene = ExtResource("4_lvaud")
+explosion_audio = NodePath("ExplosionAudio")
+player_frog = NodePath("Player")
 instruction = "Eliminate Cyberfrog!"
 countdown_time = 6.0
 metadata/_custom_type_script = "uid://yiv2g3c50yqb"
@@ -91,3 +98,9 @@ clamp_pos = false
 
 [node name="GunModel" parent="Player" instance=ExtResource("9_lvaud")]
 transform = Transform3D(-0.9898715, -0.02376809, -0.13996303, -0.0358855, 0.99575996, 0.084699236, 0.13735646, 0.08886381, -0.9865273, 0.11813712, 0.106268525, -0.3468647)
+
+[node name="GunAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_edqjt")
+
+[node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_3m2rk")

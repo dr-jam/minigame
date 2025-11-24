@@ -1,0 +1,11 @@
+explosion.png
+CC0
+Cuzco https://opengameart.org/content/explosion
+
+explosion.wav
+CC-BY 3.0
+Blender Foundation https://opengameart.org/content/big-explosion
+
+gun.wav
+CC-BY-SA 3.0
+Michael Klier https://opengameart.org/content/futuristic-sniper-rifle

@@ -4,6 +4,10 @@ extends Minigame
 @export var frog_scene:PackedScene
 @export var island_radius:float
 @export var scope:Scope
+@export var gun_audio:AudioStreamPlayer2D
+@export var explosion_scene:PackedScene
+@export var explosion_audio:AudioStreamPlayer2D
+@export var player_frog:Frog
 
 
 func start():
@@ -15,7 +19,11 @@ func start():
 		frog.hop_timer.start(randf() * frog.hop_timer.wait_time)
 		frog.connect("clicked", func():
 			lose()
+			_spawn_explosion(frog.global_position)
 			frog.queue_free()
+			_spawn_explosion(player_frog.global_position)
+			explosion_audio.play()
+			player_frog.queue_free()
 		)
 
 	var cyberfrog:Frog = _spawn_frog(cyberfrog_scene, island_radius)
@@ -23,7 +31,9 @@ func start():
 	cyberfrog.hop_timer.start()
 	cyberfrog.connect("clicked", func():
 		win()
-		cyberfrog.explode()
+		_spawn_explosion(cyberfrog.global_position)
+		explosion_audio.play()
+		cyberfrog.queue_free()
 	)
 
 	# hide mouse
@@ -38,6 +48,9 @@ func complete():
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_action_pressed("primary") and event.pressed and not has_ended:
 		scope.shoot()
+		var muzzle:Node3D = player_frog.get_node("GunModel/Muzzle")
+		_spawn_explosion(muzzle.global_position)
+		gun_audio.play()
 
 func _spawn_frog(frog_scene_to_spawn:PackedScene, radius:float) -> Frog:
 	# pick a random location to spawn
@@ -52,3 +65,11 @@ func _spawn_frog(frog_scene_to_spawn:PackedScene, radius:float) -> Frog:
 	frog_instance.rotation.y = randf() * TAU
 	frog_instance.max_radius = radius
 	return frog_instance
+
+
+func _spawn_explosion(pos:Vector3):
+	var explosion:AnimatedSprite3D = explosion_scene.instantiate()
+	get_parent().add_child(explosion)
+	explosion.global_position = pos
+	explosion.animation_finished.connect(explosion.queue_free)
+	explosion.play()

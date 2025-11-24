@@ -30,12 +30,6 @@ func _physics_process(_delta: float) -> void:
 
 func hop():
 	if position.y < 0.1: # check on floor
-		var angle = randf() * TAU
+		var angle:float = randf() * TAU
 		linear_velocity = Vector3(hop_horizontal_impulse * sin(angle), hop_vertical_impulse, -hop_horizontal_impulse * cos(angle))
-		rotation.y = angle
-
-
-func explode():
-	# TODO: add explosion vfx
-	pass
-	queue_free()
+		rotation.y = atan2(-linear_velocity.x, -linear_velocity.z)

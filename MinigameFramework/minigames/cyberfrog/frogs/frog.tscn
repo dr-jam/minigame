@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://dw4jxurh68pg1"]
+[gd_scene load_steps=10 format=3 uid="uid://dw4jxurh68pg1"]
 
 [ext_resource type="Script" uid="uid://bbtggjmuo4n54" path="res://minigames/cyberfrog/frogs/frog.gd" id="1_qjch5"]
+[ext_resource type="PackedScene" uid="uid://c0qs5xgvg67n2" path="res://minigames/cyberfrog/explosion/explosion.tscn" id="2_45h8m"]
 [ext_resource type="PackedScene" uid="uid://bgw7v67lbwdcj" path="res://minigames/cyberfrog/assets/frog_model.tscn" id="2_qjch5"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lq260"]
@@ -26,9 +27,10 @@ collision_layer = 4
 collision_mask = 3
 lock_rotation = true
 script = ExtResource("1_qjch5")
-moves = true
 hop_horizontal_impulse = 3.0
 hop_vertical_impulse = 3.0
+explosion_scene = ExtResource("2_45h8m")
+clamp_pos = null
 
 [node name="HopTimer" type="Timer" parent="."]
 
