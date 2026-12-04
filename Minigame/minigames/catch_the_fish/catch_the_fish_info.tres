@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameInfo" format=3 uid="uid://buf4i5fyg2wva"]
+
+[ext_resource type="Texture2D" uid="uid://cb0evcd50oigj" path="res://minigames/catch_the_fish/fish.png" id="1_e0lxn"]
+[ext_resource type="Script" uid="uid://vk7irpeekqp4" path="res://scripts/minigame_info.gd" id="1_xb0ud"]
+[ext_resource type="PackedScene" uid="uid://cmmg3cnfvi0xp" path="res://minigames/catch_the_fish/catch_the_fish.tscn" id="2_8acf6"]
+
+[resource]
+script = ExtResource("1_xb0ud")
+name = "Catch the Fish"
+icon = ExtResource("1_e0lxn")
+scene = ExtResource("2_8acf6")
+metadata/_custom_type_script = "uid://vk7irpeekqp4"
