@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmmg3cnfvi0xp"]
+
+[ext_resource type="Script" uid="uid://dt11gb874bic6" path="res://minigames/catch_the_fish/catch_the_fish.gd" id="1_jj7s2"]
+[ext_resource type="Texture2D" uid="uid://cb0evcd50oigj" path="res://minigames/catch_the_fish/fish.png" id="2_evmu6"]
+
+[node name="CatchTheFish" type="Node" unique_id=605557573]
+script = ExtResource("1_jj7s2")
+metadata/_custom_type_script = "uid://yiv2g3c50yqb"
+
+[node name="Water" type="ColorRect" parent="." unique_id=592889512]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.24134189, 0.6834321, 0.9036912, 1)
+
+[node name="Fish" type="Sprite2D" parent="." unique_id=1165756770]
+position = Vector2(150, 360)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_evmu6")
