@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bq8encl6evrao"]
+
+[ext_resource type="Script" uid="uid://ddi3mlpgpbe4t" path="res://minigames/second_hand/second_hand.gd" id="1_6m3de"]
+[ext_resource type="Texture2D" uid="uid://cea11cjjn4ebt" path="res://minigames/second_hand/congration.png" id="2_oixel"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_80nbo"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e2o6t"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_feb5d"]
+
+[node name="second_hand" type="Node" unique_id=192750395]
+script = ExtResource("1_6m3de")
+instruction = ""
+
+[node name="origin" type="Node2D" parent="." unique_id=599506425]
+
+[node name="center" type="Node2D" parent="origin" unique_id=1318168108]
+unique_name_in_owner = true
+position = Vector2(350, 350)
+
+[node name="second_hand" type="Polygon2D" parent="origin/center" unique_id=2063259874]
+unique_name_in_owner = true
+z_index = 5
+rotation = -1.5707964
+color = Color(1, 0.116666675, 0, 1)
+polygon = PackedVector2Array(-20, 8, 150, 5, 320, 0, 150, -5, -20, -8)
+
+[node name="minute_hand" type="Polygon2D" parent="origin/center" unique_id=140534923]
+unique_name_in_owner = true
+z_index = 2
+rotation = -1.5707964
+polygon = PackedVector2Array(0, 12, 250, 0, 0, -12, -15, 0)
+
+[node name="hour_hand" type="Polygon2D" parent="origin/center" unique_id=528335170]
+unique_name_in_owner = true
+z_index = 1
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 12, 200, 0, 0, -12, -12, 0)
+
+[node name="total error" type="Label" parent="origin/center" unique_id=1594877886]
+anchors_preset = -1
+offset_left = -151.0
+offset_top = 47.0
+offset_right = 118.0
+offset_bottom = 81.0
+text = "total error:                  ms"
+label_settings = SubResource("LabelSettings_80nbo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="err_data" type="Label" parent="origin/center/total error" unique_id=1872210376]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_left = -48.0
+offset_top = -1.0
+offset_right = 221.0
+offset_bottom = 33.0
+label_settings = SubResource("LabelSettings_e2o6t")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="seconds_data" type="Label" parent="origin/center" unique_id=1422651710]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = -133.0
+offset_top = 92.0
+offset_right = 136.0
+offset_bottom = 126.0
+label_settings = SubResource("LabelSettings_80nbo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="relerr_data" type="Label" parent="origin/center" unique_id=2070445061]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = -132.0
+offset_top = 125.0
+offset_right = 137.0
+offset_bottom = 159.0
+label_settings = SubResource("LabelSettings_feb5d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="congration" type="Sprite2D" parent="origin/center" unique_id=1438880271]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+texture = ExtResource("2_oixel")
+
+[node name="bg" type="Polygon2D" parent="origin" unique_id=535777535]
+z_index = -1
+color = Color(0.9687614, 0.8103324, 0.7229785, 1)
+polygon = PackedVector2Array(-10, -10, 10000, -10, 10000, 10000, -10, 10000)

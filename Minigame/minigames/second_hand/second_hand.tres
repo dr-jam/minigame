@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MinigameInfo" format=3 uid="uid://dvowkwpus81m4"]
+
+[ext_resource type="Texture2D" uid="uid://cipgr8b1g7ebi" path="res://minigames/second_hand/second_hand.png" id="1_ij7vd"]
+[ext_resource type="Script" uid="uid://vk7irpeekqp4" path="res://scripts/minigame_info.gd" id="1_s8kjq"]
+[ext_resource type="PackedScene" uid="uid://bq8encl6evrao" path="res://minigames/second_hand/second_hand.tscn" id="2_7l2l1"]
+
+[resource]
+script = ExtResource("1_s8kjq")
+name = "second hand"
+icon = ExtResource("1_ij7vd")
+scene = ExtResource("2_7l2l1")
+metadata/_custom_type_script = "uid://vk7irpeekqp4"
