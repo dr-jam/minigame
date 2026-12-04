@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://minigames/neon_target_rush/neon_target_rush.gd" id="1"]
+
+[node name="NeonTargetRush" type="Node"]
+script = ExtResource("1")
+instruction = "Click cyan targets! Avoid X!"
+countdown_time = 5.0
+skip_time = 0.85
+
+[node name="Board" type="Node2D" parent="."]
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
