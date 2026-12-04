@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://minigames/parcel_sort/parcel_switch.gd" id="1_game"]
+[ext_resource type="Script" path="res://minigames/parcel_sort/sorting_floor.gd" id="2_floor"]
+
+[node name="ParcelSwitch" type="Node"]
+script = ExtResource("1_game")
+instruction = "Sort every parcel!"
+countdown_time = 5.0
+skip_time = 1.15
+
+[node name="SortingFloor" type="Node2D" parent="."]
+script = ExtResource("2_floor")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+volume_db = -9.0
