@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/signal_lock/signal_lock.gd" id="1_signal"]
+[ext_resource type="Script" path="res://minigames/signal_lock/signal_lock_monitor.gd" id="2_monitor"]
+
+[node name="SignalLock" type="Node"]
+script = ExtResource("1_signal")
+instruction = "Track the moving band!"
+countdown_time = 5.0
+skip_time = 0.85
+
+[node name="Monitor" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_monitor")

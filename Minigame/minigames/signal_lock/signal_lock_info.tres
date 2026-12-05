@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MinigameInfo" format=3]
+
+[ext_resource type="Texture2D" path="res://minigames/signal_lock/signal_lock_icon.png" id="1_icon"]
+[ext_resource type="PackedScene" path="res://minigames/signal_lock/signal_lock.tscn" id="2_game"]
+[ext_resource type="Script" path="res://scripts/minigame_info.gd" id="3_info"]
+
+[resource]
+script = ExtResource("3_info")
+name = "Signal Lock"
+icon = ExtResource("1_icon")
+scene = ExtResource("2_game")
