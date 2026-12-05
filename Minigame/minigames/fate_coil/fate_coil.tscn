@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://minigames/fate_coil/fate_coil.gd" id="1"]
+
+[node name="FateCoil" type="Node2D"]
+script = ExtResource("1")
+instruction = "Pick a seal!"
+countdown_time = 5.0
+skip_time = 0.72
+
+[node name="Altar" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
