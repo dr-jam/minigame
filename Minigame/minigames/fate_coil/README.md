@@ -14,4 +14,4 @@ Open the course project in Godot, run it, and select Fate Coil from the minigame
 
 ## AI Assistance
 
-I came up with the luck-based idea and chose the ouroboros theme. ChatGPT helped develop the rules, implemented the Godot prototype, ran scripted checks, and helped draft this README.
+ChatGPT helped draft this README.
