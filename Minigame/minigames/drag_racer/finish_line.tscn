@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://uowhc54e8qtk"]
+
+[node name="FinishLine" type="Node2D" unique_id=10368011]
+
+[node name="Square0_0" type="Polygon2D" parent="." unique_id=99408073]
+polygon = PackedVector2Array(-17.5, -70, 0, -70, 0, -52.5, -17.5, -52.5)
+
+[node name="Square0_1" type="Polygon2D" parent="." unique_id=355861268]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-17.5, -52.5, 0, -52.5, 0, -35, -17.5, -35)
+
+[node name="Square0_2" type="Polygon2D" parent="." unique_id=1659159421]
+polygon = PackedVector2Array(-17.5, -35, 0, -35, 0, -17.5, -17.5, -17.5)
+
+[node name="Square0_3" type="Polygon2D" parent="." unique_id=2005549689]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-17.5, -17.5, 0, -17.5, 0, 0, -17.5, 0)
+
+[node name="Square0_4" type="Polygon2D" parent="." unique_id=868442129]
+polygon = PackedVector2Array(-17.5, 0, 0, 0, 0, 17.5, -17.5, 17.5)
+
+[node name="Square0_5" type="Polygon2D" parent="." unique_id=1740069902]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-17.5, 17.5, 0, 17.5, 0, 35, -17.5, 35)
+
+[node name="Square0_6" type="Polygon2D" parent="." unique_id=172746803]
+polygon = PackedVector2Array(-17.5, 35, 0, 35, 0, 52.5, -17.5, 52.5)
+
+[node name="Square0_7" type="Polygon2D" parent="." unique_id=1028329222]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-17.5, 52.5, 0, 52.5, 0, 70, -17.5, 70)
+
+[node name="Square1_0" type="Polygon2D" parent="." unique_id=1786337681]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, -70, 17.5, -70, 17.5, -52.5, 0, -52.5)
+
+[node name="Square1_1" type="Polygon2D" parent="." unique_id=2137941195]
+polygon = PackedVector2Array(0, -52.5, 17.5, -52.5, 17.5, -35, 0, -35)
+
+[node name="Square1_2" type="Polygon2D" parent="." unique_id=616954815]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, -35, 17.5, -35, 17.5, -17.5, 0, -17.5)
+
+[node name="Square1_3" type="Polygon2D" parent="." unique_id=273170004]
+polygon = PackedVector2Array(0, -17.5, 17.5, -17.5, 17.5, 0, 0, 0)
+
+[node name="Square1_4" type="Polygon2D" parent="." unique_id=714478462]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 0, 17.5, 0, 17.5, 17.5, 0, 17.5)
+
+[node name="Square1_5" type="Polygon2D" parent="." unique_id=1920295394]
+polygon = PackedVector2Array(0, 17.5, 17.5, 17.5, 17.5, 35, 0, 35)
+
+[node name="Square1_6" type="Polygon2D" parent="." unique_id=515340112]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 35, 17.5, 35, 17.5, 52.5, 0, 52.5)
+
+[node name="Square1_7" type="Polygon2D" parent="." unique_id=1837945742]
+polygon = PackedVector2Array(0, 52.5, 17.5, 52.5, 17.5, 70, 0, 70)

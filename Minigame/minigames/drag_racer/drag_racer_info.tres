@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MinigameInfo" format=3]
+
+[ext_resource type="Texture2D" path="res://minigames/drag_racer/drag_racer_icon.svg" id="1_icon"]
+[ext_resource type="PackedScene" uid="uid://daf174knakqh1" path="res://minigames/drag_racer/drag_racer.tscn" id="2_scene"]
+[ext_resource type="Script" uid="uid://vk7irpeekqp4" path="res://scripts/minigame_info.gd" id="3_info"]
+
+[resource]
+script = ExtResource("3_info")
+name = "Drag Racer"
+icon = ExtResource("1_icon")
+scene = ExtResource("2_scene")
