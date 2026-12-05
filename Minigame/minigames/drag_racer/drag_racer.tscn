@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://daf174knakqh1"]
+
+[ext_resource type="Script" uid="uid://dwtg5lxlauqi" path="res://minigames/drag_racer/drag_racer_minigame.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.18, 0.35, 0.2, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bg"]
+gradient = SubResource("Gradient_bg")
+
+[sub_resource type="Curve2D" id="Curve2D_4ssfw"]
+_data = {
+"points": PackedVector2Array(69.9769, -72.6667, -69.9769, 72.6667, 388.51877, 289, -41.6667, -75.3333, 41.6667, 75.3333, 318.392, 492, -143.2503, 2.6667, 143.2503, -2.6667, 619.57745, 573, -69.0778, 91.3333, 69.0778, -91.3333, 1026.852, 459, 73.2734, 70, -73.2734, -70, 1012.467, 86, 110.7445, -16, -110.7445, 16, 602.4953, 106, 69.9769, -72.6667, -69.9769, 72.6667, 388.519, 289)
+}
+point_count = 7
+
+[node name="DragRacer" type="Node" unique_id=84268254]
+script = ExtResource("1_script")
+instruction = "Race!"
+countdown_time = 10.0
+
+[node name="Background" type="TextureRect" parent="." unique_id=1164514599]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_bg")
+
+[node name="RaceTrack" type="Path2D" parent="." unique_id=1714603086]
+position = Vector2(-67.13837, 25)
+scale = Vector2(1.1122715, 1)
+curve = SubResource("Curve2D_4ssfw")
+
+[node name="Line2D" type="Line2D" parent="RaceTrack" unique_id=726144102]
+closed = true
+width = 140.0
+default_color = Color(0.25, 0.25, 0.27, 1)
+joint_mode = 2

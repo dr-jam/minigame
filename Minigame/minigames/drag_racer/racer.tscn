@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://do8qannebtwii"]
+
+[node name="Racer" type="Node2D" unique_id=1647542858]
+
+[node name="WheelFrontLeft" type="Polygon2D" parent="." unique_id=57397484]
+color = Color(0.08, 0.08, 0.08, 1)
+polygon = PackedVector2Array(9, -17, 23, -17, 23, -9, 9, -9)
+
+[node name="WheelFrontRight" type="Polygon2D" parent="." unique_id=1153337372]
+color = Color(0.08, 0.08, 0.08, 1)
+polygon = PackedVector2Array(9, 9, 23, 9, 23, 17, 9, 17)
+
+[node name="WheelRearLeft" type="Polygon2D" parent="." unique_id=130819320]
+color = Color(0.08, 0.08, 0.08, 1)
+polygon = PackedVector2Array(-23, -17, -9, -17, -9, -9, -23, -9)
+
+[node name="WheelRearRight" type="Polygon2D" parent="." unique_id=1112454301]
+color = Color(0.08, 0.08, 0.08, 1)
+polygon = PackedVector2Array(-23, 9, -9, 9, -9, 17, -23, 17)
+
+[node name="Body" type="Polygon2D" parent="." unique_id=322598068]
+color = Color(0.85, 0.15, 0.12, 1)
+polygon = PackedVector2Array(-26, -11, 26, -11, 26, 11, -26, 11)
+
+[node name="LightFrontLeft" type="Polygon2D" parent="." unique_id=357718307]
+color = Color(1, 0.88, 0.2, 1)
+polygon = PackedVector2Array(22, -9, 26, -9, 26, -3, 22, -3)
+
+[node name="LightFrontRight" type="Polygon2D" parent="." unique_id=1008003485]
+color = Color(1, 0.88, 0.2, 1)
+polygon = PackedVector2Array(22, 3, 26, 3, 26, 9, 22, 9)
