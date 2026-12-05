@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dtmpkvpsgnaj6"]
+
+[ext_resource type="Script" uid="uid://bwphwgbo7r88o" path="res://minigames/target_shooter/target_shooter_minigame.gd" id="1_ts"]
+
+[node name="TargetShooter" type="Node" unique_id=1934080925]
+script = ExtResource("1_ts")
+instruction = "Shoot them all!"
+metadata/_custom_type_script = "uid://yiv2g3c50yqb"
+
+[node name="Background" type="ColorRect" parent="." unique_id=1169544237]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.09, 0.2, 0.25, 1)
+
+[node name="Field" type="Node2D" parent="." unique_id=117398029]
