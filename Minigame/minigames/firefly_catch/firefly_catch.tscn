@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://minigames/firefly_catch/firefly_catch_minigame.gd" id="1_script"]
+
+[node name="FireflyCatch" type="Node"]
+script = ExtResource("1_script")
+instruction = "Catch the fireflies!"
+
+[node name="Canvas" type="Node2D" parent="."]
+
+[node name="CounterLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 320.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.5, 1)
+theme_override_font_sizes/font_size = 40
+text = "0 / 3"
