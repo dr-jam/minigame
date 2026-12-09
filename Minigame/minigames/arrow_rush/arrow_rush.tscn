@@ -1,0 +1,310 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://minigames/arrow_rush/arrow_rush_minigame.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://minigames/arrow_rush/up.svg" id="2_up"]
+[ext_resource type="Texture2D" path="res://minigames/arrow_rush/down.svg" id="3_down"]
+[ext_resource type="Texture2D" path="res://minigames/arrow_rush/left.svg" id="4_left"]
+[ext_resource type="Texture2D" path="res://minigames/arrow_rush/right.svg" id="5_right"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.15686, 0.17255, 0.29804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28235, 0.30588, 0.47451, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.34118, 0.37255, 0.72941, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55294, 0.58824, 0.92549, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+shadow_color = Color(0.08, 0.09, 0.17, 0.8)
+shadow_size = 5
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.45098, 0.49020, 0.88627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.82353, 0.84706, 1.00000, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+shadow_color = Color(0.08, 0.09, 0.17, 0.8)
+shadow_size = 5
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.22745, 0.25490, 0.49804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1.00000, 0.85490, 0.46275, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+bg_color = Color(0.20000, 0.21961, 0.34510, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.29412, 0.31373, 0.44706, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+
+[node name="ArrowRush" type="Node"]
+script = ExtResource("1_script")
+instruction = "Match the arrows!"
+countdown_time = 5.5
+skip_time = 0.85
+
+[node name="Board" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="Board"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.11373, 0.12549, 0.21961, 1)
+
+[node name="TopStripe" type="ColorRect" parent="Board"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.46667, 0.50980, 0.87059, 1)
+
+[node name="BottomStripe" type="ColorRect" parent="Board"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 700.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.15686, 0.17255, 0.29804, 1)
+
+[node name="Title" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 18.0
+offset_right = 600.0
+offset_bottom = 77.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95686, 0.96078, 1.00000, 1)
+theme_override_font_sizes/font_size = 42
+text = "ARROW RUSH"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 76.0
+offset_right = 600.0
+offset_bottom = 101.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.67059, 0.84706, 1)
+theme_override_font_sizes/font_size = 17
+text = "MATCH THE SEQUENCE"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="TimeCaption" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 995.0
+offset_top = 20.0
+offset_right = 1214.0
+offset_bottom = 45.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.67059, 0.84706, 1)
+theme_override_font_sizes/font_size = 17
+text = "TIME LEFT"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TimeLeft" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 43.0
+offset_right = 1214.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95686, 0.96078, 1.00000, 1)
+theme_override_font_sizes/font_size = 40
+text = "5.5 s"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SequencePanel" type="Panel" parent="Board"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 114.0
+offset_right = 1190.0
+offset_bottom = 257.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="SequenceRow" type="HBoxContainer" parent="Board"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 133.0
+offset_right = 1168.0
+offset_bottom = 237.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Progress" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 262.0
+offset_right = 260.0
+offset_bottom = 306.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.67059, 0.84706, 1)
+theme_override_font_sizes/font_size = 23
+text = "0 / 4"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 260.0
+offset_right = 1020.0
+offset_bottom = 308.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95686, 0.96078, 1.00000, 1)
+theme_override_font_sizes/font_size = 30
+text = "Click the arrows in order!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PadPanel" type="Panel" parent="Board"]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 316.0
+offset_right = 942.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Up" type="Button" parent="Board"]
+layout_mode = 0
+offset_left = 558.0
+offset_top = 326.0
+offset_right = 722.0
+offset_bottom = 420.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+button_mask = 1
+theme_override_constants/icon_max_width = 52
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
+icon = ExtResource("2_up")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Left" type="Button" parent="Board"]
+layout_mode = 0
+offset_left = 378.0
+offset_top = 430.0
+offset_right = 542.0
+offset_bottom = 524.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+button_mask = 1
+theme_override_constants/icon_max_width = 52
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
+icon = ExtResource("4_left")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Right" type="Button" parent="Board"]
+layout_mode = 0
+offset_left = 738.0
+offset_top = 430.0
+offset_right = 902.0
+offset_bottom = 524.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+button_mask = 1
+theme_override_constants/icon_max_width = 52
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
+icon = ExtResource("5_right")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Down" type="Button" parent="Board"]
+layout_mode = 0
+offset_left = 558.0
+offset_top = 534.0
+offset_right = 722.0
+offset_bottom = 628.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+button_mask = 1
+theme_override_constants/icon_max_width = 52
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/disabled = SubResource("ButtonDisabled")
+icon = ExtResource("3_down")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Center" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 433.0
+offset_right = 730.0
+offset_bottom = 521.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62353, 0.66275, 0.85490, 1)
+theme_override_font_sizes/font_size = 22
+text = "CLICK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Feedback" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
