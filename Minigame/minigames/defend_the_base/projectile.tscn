@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cidht82q7rwu5"]
+
+[ext_resource type="Texture2D" uid="uid://co8tdlwrasy1n" path="res://minigames/defend_the_base/sprites/arrow.png" id="1_5pddf"]
+[ext_resource type="Script" uid="uid://crydyn0rxhkwm" path="res://minigames/defend_the_base/scripts/projectile.gd" id="1_6gwf5"]
+[ext_resource type="Shape2D" uid="uid://bgsedo20bmpkn" path="res://minigames/defend_the_base/sprites/new_rectangle_shape_2d.tres" id="2_6gwf5"]
+
+[node name="Projectile" type="Node2D" unique_id=901041915]
+script = ExtResource("1_6gwf5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1929210005]
+texture = ExtResource("1_5pddf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=847793449 groups=["arrow"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=265970617]
+position = Vector2(0.5, 0)
+shape = ExtResource("2_6gwf5")
