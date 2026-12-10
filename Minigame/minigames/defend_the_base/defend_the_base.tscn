@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://csmq0fwmjmpbr"]
+
+[ext_resource type="Script" uid="uid://vdwdy5nqagwq" path="res://minigames/defend_the_base/defend_the_base.gd" id="1_heqhi"]
+[ext_resource type="Texture2D" uid="uid://cwd2bvlo2etdn" path="res://minigames/defend_the_base/sprites/castle.png" id="2_y5tdv"]
+[ext_resource type="Script" uid="uid://dvpwug5oy4xhe" path="res://minigames/defend_the_base/scripts/shield.gd" id="3_cyscg"]
+[ext_resource type="Texture2D" uid="uid://bfec8hhu1gxj1" path="res://minigames/defend_the_base/sprites/shield.png" id="3_y5tdv"]
+[ext_resource type="Shape2D" uid="uid://bgsedo20bmpkn" path="res://minigames/defend_the_base/sprites/new_rectangle_shape_2d.tres" id="4_w105b"]
+[ext_resource type="Script" uid="uid://bkssf3qhcgs7v" path="res://minigames/defend_the_base/scripts/shield_area.gd" id="5_au7uj"]
+
+[node name="DefendTheBase" type="Node" unique_id=597661606 node_paths=PackedStringArray("base", "shield_area")]
+script = ExtResource("1_heqhi")
+base = NodePath("Base")
+shield_area = NodePath("Shield/Area2D")
+metadata/_custom_type_script = "uid://yiv2g3c50yqb"
+
+[node name="Base" type="Node2D" parent="." unique_id=541182226]
+position = Vector2(640, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="Base" unique_id=854887241]
+texture = ExtResource("2_y5tdv")
+
+[node name="Area2D" type="Area2D" parent="Base" unique_id=1624397979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Area2D" unique_id=2119331123]
+position = Vector2(0, -1)
+shape = ExtResource("4_w105b")
+
+[node name="Shield" type="Node2D" parent="." unique_id=682164305 node_paths=PackedStringArray("base")]
+script = ExtResource("3_cyscg")
+base = NodePath("../Base")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield" unique_id=1964154752]
+texture = ExtResource("3_y5tdv")
+
+[node name="Area2D" type="Area2D" parent="Shield" unique_id=1467533896]
+script = ExtResource("5_au7uj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shield/Area2D" unique_id=715692682]
+shape = ExtResource("4_w105b")
