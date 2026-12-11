@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c75eln6aqlnf3"]
+
+[ext_resource type="Texture2D" uid="uid://g2k03fiaowdi" path="res://minigames/treasure_hunter/Assets/ring.png" id="1_ring"]
+
+[node name="Ring" type="Node2D" unique_id=320417386]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1179944296]
+scale = Vector2(1.2197528, 1.1485746)
+texture = ExtResource("1_ring")
+region_enabled = true
+region_rect = Rect2(51, 24, 21, 27)

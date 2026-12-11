@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clwxwov13cdgh"]
+
+[ext_resource type="Texture2D" uid="uid://dnfo3sx3gd5j2" path="res://minigames/treasure_hunter/Assets/lucky_penny.png" id="1_penny"]
+
+[node name="Penny" type="Node2D" unique_id=159111756]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=429850292]
+scale = Vector2(1.2715373, 1.251138)
+texture = ExtResource("1_penny")
+region_enabled = true
+region_rect = Rect2(13, 28, 23, 26)
