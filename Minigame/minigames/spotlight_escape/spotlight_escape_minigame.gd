@@ -144,7 +144,7 @@ func _is_point_in_cone(pt: Vector2, origin: Vector2, dir_angle: float, half_arc:
 	var ang_diff: float = absf(wrapf(offset.angle() - dir_angle, -PI, PI))
 	return ang_diff <= half_arc
 
-
+# got ai to help create arena as well as debugging and finding optimal numbers for diff scaling
 func draw_arena(canvas: Node2D) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO, ARENA_SIZE), Color(0.06, 0.07, 0.11, 1.0), true)
 
