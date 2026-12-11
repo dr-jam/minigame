@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://coyilqk4ach36"]
+
+[ext_resource type="Script" uid="uid://b21wrxcets0ex" path="res://minigames/spotlight_escape/spotlight_escape_minigame.gd" id="1_28oo6"]
+[ext_resource type="Script" uid="uid://buejh181snmjp" path="res://minigames/spotlight_escape/arena_drawer.gd" id="2_28oo6"]
+
+[node name="SpotlightEscape" type="Node" unique_id=555735782]
+script = ExtResource("1_28oo6")
+metadata/_custom_type_script = "uid://yiv2g3c50yqb"
+
+[node name="Arena" type="Node2D" parent="." unique_id=7583475]
+script = ExtResource("2_28oo6")
