@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bk5m8nt6ifdhy"]
+
+[ext_resource type="Texture2D" uid="uid://dd5a3wireugt3" path="res://minigames/treasure_hunter/Assets/paper_clip.png" id="1_clip"]
+
+[node name="PaperClip" type="Node2D" unique_id=1600459865]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=716019283]
+scale = Vector2(1.5961757, 1.3902708)
+texture = ExtResource("1_clip")
+region_enabled = true
+region_rect = Rect2(91, 29, 10, 18)

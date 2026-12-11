@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dfwrstnbr0cep"]
+
+[ext_resource type="Texture2D" uid="uid://bvodm50q10cr1" path="res://minigames/treasure_hunter/Assets/kims_earring.png" id="1_earring"]
+
+[node name="KimsEarring" type="Node2D" unique_id=1573491649]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=369963572]
+scale = Vector2(2.041062, 1.8371357)
+texture = ExtResource("1_earring")
+region_enabled = true
+region_rect = Rect2(62, 18, 14, 22)
